@@ -86,17 +86,38 @@
         opacity: 0;
       }
     }
+    /* Floating banner */
+    #banner {
+      position: fixed;
+      top: 20%;
+      left: -100%;
+      font-size: 48px;
+      font-weight: bold;
+      color: #ff4081;
+      text-shadow: 2px 2px 10px #ff80ab;
+      animation: floatBanner 10s linear infinite;
+      white-space: nowrap;
+      display: none;
+    }
+    @keyframes floatBanner {
+      0% { left: -100%; }
+      50% { left: 50%; transform: translateX(-50%); }
+      100% { left: 110%; }
+    }
   </style>
 </head>
 <body>
   <header>
     <h1>Happy Birthday, Bestie! 🎂</h1>
-    <p>Confetti rain starts right away — click the 🎉 to toggle your special song!</p>
+    <p>Click the 🎉 to toggle a special song for you hehehe !</p>
   </header>
 
   <!-- Interactive Party Popper -->
   <div id="celebration">🎉</div>
   
+  <!-- Floating Banner -->
+  <div id="banner">✨ Happy Birthday ✨</div>
+
   <!-- Gallery -->
   <div class="gallery">
     <figure class="card">
@@ -118,7 +139,7 @@
   </div>
 
   <footer>
-    Made with love and confetti © 2026
+    Lots of love & hugs from your Rits 
   </footer>
 
   <!-- Hidden audio element -->
@@ -142,21 +163,35 @@
     // Start raining confetti immediately and keep going
     setInterval(launchConfetti, 150);
 
+    // Burst confetti effect
+    function burstConfetti(count = 30) {
+      for (let i = 0; i < count; i++) {
+        launchConfetti();
+      }
+    }
+
     // Toggle audio ON/OFF with the same emoji
     const song = document.getElementById('birthdaySong');
     const celebration = document.getElementById('celebration');
+    const banner = document.getElementById('banner');
 
     celebration.addEventListener('click', async () => {
       if (song.paused) {
         try {
           await song.play();
           celebration.classList.add('active');
+          celebration.textContent = "🎉"; // show sound + party popper
+          burstConfetti(40); // burst when turning ON
+          banner.style.display = "block"; // show banner
         } catch (e) {
           alert('Tap again to allow the song to play.');
         }
       } else {
         song.pause();
         celebration.classList.remove('active');
+        celebration.textContent = "🎉"; // show muted + party popper
+        burstConfetti(20); // smaller burst when turning OFF
+        banner.style.display = "none"; // hide banner
       }
     });
   </script>
